@@ -367,6 +367,10 @@ body{background:
 
 .pick{max-width:320px;margin-left:auto;margin-right:auto}
 
+.music{color:var(--accent);border:2px solid var(--accent)}
+.music svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.music[aria-pressed="true"]{background:var(--accent);color:var(--onacc)}
+.music[aria-pressed="true"] .off{display:none}
 </style>
 </head>
 <body>
@@ -565,8 +569,15 @@ body{background:
 
   </div>
 </main>
+<button class="music" id="music" type="button" aria-pressed="false" aria-label="Bật nhạc ru" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M9 17V5l10-2v12"/>
+    <circle cx="6.5" cy="17" r="2.5"/>
+    <circle cx="16.5" cy="15" r="2.5"/>
+    <path class="off" d="M4 4l16 16"/>
+  </svg>
+</button>
 
-<button class="music" id="music" type="button" aria-pressed="false" aria-label="Bật nhạc ru" hidden>🔇</button>
 <footer><span class="hand">Thôi nôi vui vẻ nhé</span>từ <span data-k="from">Út Vy</span></footer>
 
 <script>
@@ -679,6 +690,7 @@ body{background:
     openBtn.hidden=true;
     burst(e.clientX,e.clientY,16);
     document.getElementById("music").hidden=false;
+    if(!playing)mb.click();
     setTimeout(function(){reveal.scrollIntoView({behavior:"smooth",block:"start"})},900);
   });
   var cake=document.getElementById("cake"),ch=document.getElementById("cakehint"),blown=false;
@@ -742,7 +754,7 @@ body{background:
     if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C()}
     playing=!playing;
     mb.setAttribute("aria-pressed",playing?"true":"false");
-    mb.textContent=playing?"🎵":"🔇";
+    
     mb.setAttribute("aria-label",playing?"Tắt nhạc":"Bật nhạc ru");
     if(playing){if(AC.resume)AC.resume();note()}else{clearTimeout(mt)}
   });
