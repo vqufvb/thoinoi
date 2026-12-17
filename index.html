@@ -698,7 +698,7 @@ body{background:
   cake.addEventListener("click",function(e){
     blown=!blown;
     cake.classList.toggle("blown",blown);
-    ch.textContent=blown?"Nến tắt rồi! Chúc mừng bé "+CONFIG.baby+" 1 tuổi 🎉":"Chạm vào bánh để thổi nến";
+    ch.textContent=blown?"Chúc mừng bé "+CONFIG.baby+" 1 tuổi 🎉":"Chạm vào bánh để thổi nến";
     if(blown){burst(e.clientX,e.clientY,18);celebrate()}
   });
   var NAMES=["Thổi nến","Thư","Album","Bốc đồ","Lì xì","Lưu bút"],
@@ -717,7 +717,7 @@ body{background:
     if(cb)chapsEl.scrollTo({left:cb.offsetLeft-(chapsEl.clientWidth-cb.offsetWidth)/2,behavior:reduce?"auto":"smooth"});
     pvc.hidden=i===0;
     if(i>0)pvc.textContent="‹ "+NAMES[i-1];
-    nxc.textContent=i===chs.length-1?"Về đầu 🎂":"Tiếp: "+NAMES[i+1]+" ›";
+    nxc.textContent=i===chs.length-1?"Quay lại":"Tiếp: "+NAMES[i+1]+" ›";
     if(!noScroll){
       var y=reveal.getBoundingClientRect().top+window.pageYOffset;
       window.scrollTo({top:y,behavior:reduce?"auto":"smooth"});
@@ -777,18 +777,31 @@ var seq=[[0,.75],[0,.25],[1,1],[0,1],[3,1],[2,2],
     r.appendChild(t);
     burst(e.clientX,e.clientY,6);
   })});
+  var lixi = [
+  
+    "Cả năm ăn ngon miệng, sức khỏe dồi dào.",
+    "Tối nào cũng đặt lưng là ngủ ngon tới sáng.",
+    "Ngày nào cũng có chuyện vui, cười tươi như Anh Duy.",
+    "Túi lúc nào cũng rủng rỉnh, chẳng phải lo nghĩ.",
+    "Việc lớn việc nhỏ đều thuận lợi, bình an.",
+    "Đi đến nơi về đến chốn, cả năm nhẹ nhàng thư thái.",
+    "Gia đình lúc nào cũng rộn rã tiếng cười, ấm áp bên nhau.",
+    "Tâm hồn luôn phơi phới, nhìn đâu cũng thấy niềm vui.",
+    "Ra ngõ gặp người hiền, làm gì cũng có người thương giúp đỡ.",
+  
+  ];
+  var LK="lixi-anhduy",mine=null;
+  try{mine=localStorage.getItem(LK)}catch(e){}
   document.getElementById("env").addEventListener("click",function(e){
-    document.getElementById("luck").classList.add("show");
+    if(!mine){
+      mine=lixi[Math.floor(Math.random()*lixi.length)];
+      try{localStorage.setItem(LK,mine)}catch(e){}
+    }
+    var luck=document.getElementById("luck");
+    luck.textContent=mine;
+    luck.classList.add("show");
     this.setAttribute("aria-expanded","true");
     burst(e.clientX,e.clientY,8);
-  });
-  document.getElementById("draw").addEventListener("click",function(e){
-    var n;do{n=Math.floor(Math.random()*wishes.length)}while(n===last);
-    last=n;
-    var w=document.getElementById("wish");
-    w.classList.remove("pulse");void w.offsetWidth;
-    w.textContent=wishes[n];w.classList.add("pulse");
-    burst(e.clientX,e.clientY,6);
   });
   (function(){
     var FORM="https://docs.google.com/forms/d/e/1FAIpQLScQOfX3cqz8HNIM-v-8EisVtp5hCN9H5YINYS8WMWdt-6rhog/formResponse",
